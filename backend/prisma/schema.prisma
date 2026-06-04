@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 产品模型
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String   // 产品名称
+  category    String   // 分类：核心产品、管路附件、设备服务
+  description String   // 产品描述
+  image       String?  // 产品图片URL
+  specs       Json?    // 产品规格（JSON格式）
+  features    String[] // 产品特点
+  images      String[] // 产品图片列表
+  isActive    Boolean  @default(true)  // 是否启用
+  order       Int      @default(0)     // 排序
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 应用领域模型
+model Application {
+  id          Int      @id @default(autoincrement())
+  name        String   // 领域名称
+  icon        String   // 图标名称
+  shortDesc   String   // 简短描述
+  description String   // 详细描述
+  highlights  String[] // 核心应用
+  stats       Json?    // 统计数据
+  image       String?  // 图片URL
+  isActive    Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 新闻模型
+model News {
+  id          Int      @id @default(autoincrement())
+  title       String   // 标题
+  summary     String   // 摘要
+  content     String[] // 内容（分段）
+  category    String   // 分类：公司动态、行业新闻、荣誉资质、展会活动
+  author      String   @default("汇达云翼")
+  image       String?  // 图片URL
+  tags        String[] // 标签
+  isPublished Boolean  @default(true)
+  viewCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 轮播图模型
+model Carousel {
+  id          Int      @id @default(autoincrement())
+  tagline     String   // 标语
+  title       String   // 标题
+  description String   // 描述
+  buttonText  String   // 按钮文字
+  buttonLink  String?  // 按钮链接
+  image       String?  // 图片URL
+  gradient    String?  // 渐变背景
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 留言模型
+model Message {
+  id          Int      @id @default(autoincrement())
+  name        String   // 姓名
+  company     String?  // 公司名称
+  phone       String   // 联系电话
+  email       String?   // 邮箱
+  subject     String?  // 咨询主题
+  message     String   // 留言内容
+  isRead      Boolean  @default(false)  // 是否已读
+  reply       String?  // 回复内容
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 公司信息模型
+model CompanyInfo {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique  // 配置键
+  value       String   // 配置值
+  description String?  // 配置描述
+  updatedAt   DateTime @updatedAt
+}
